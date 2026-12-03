@@ -17,7 +17,8 @@ function getDefaultComponentToken<
       mergeToken<any>(token, token[component] ?? {}),
     );
   }
-  return getDefaultToken ?? {};
+  // Copy so callers can rewrite values without mutating the shared static default token.
+  return { ...getDefaultToken };
 }
 
 export default getDefaultComponentToken;
