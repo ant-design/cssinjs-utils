@@ -133,6 +133,15 @@ describe('calculator', () => {
     });
   });
 
+  it('applies the unit option independently on each call to equal', () => {
+    const calc = genCalc('css', new Set());
+    const value = calc(48).add(24);
+
+    expect(value.equal()).toBe('calc(48px + 24px)');
+    expect(value.equal({ unit: false })).toBe('calc(48 + 24)');
+    expect(value.equal()).toBe('calc(48px + 24px)');
+  });
+
   it('css calc should work with string', () => {
     const calc = genCalc('css', new Set());
     expect(calc('var(--var1)').add('var(--var2)').equal()).toBe('calc(var(--var1) + var(--var2))');
