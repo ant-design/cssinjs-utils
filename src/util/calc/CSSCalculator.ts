@@ -94,10 +94,10 @@ export default class CSSCalculator extends AbstractCalculator {
       mergedUnit = false;
     }
 
-    this.result = this.result.replace(regexp, mergedUnit ? 'px' : '');
+    const result = this.result.replace(regexp, mergedUnit ? 'px' : '');
     if (typeof this.lowPriority !== 'undefined') {
-      return `calc(${this.result})`;
+      return `calc(${result})`;
     }
-    return this.result;
+    return result;
   }
 }
